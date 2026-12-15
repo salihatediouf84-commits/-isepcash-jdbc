@@ -1,0 +1,47 @@
+@startuml
+left to right direction
+actor Visiteur
+actor Client
+actor Vendeur
+actor Administrateur
+actor "Passerelle de paiement" as Paiement
+actor Transporteur
+
+Visiteur <|-- Client
+
+rectangle "Place de marche" {
+  usecase "Rechercher / consulter" as UC1
+  usecase "S'inscrire / se connecter" as UC2
+  usecase "Gerer le panier" as UC3
+  usecase "Passer une commande" as UC4
+  usecase "Payer la commande" as UC5
+  usecase "Suivre les colis" as UC6
+  usecase "Donner un avis" as UC7
+  usecase "Gerer la boutique" as UC8
+  usecase "Gerer offres / stocks" as UC9
+  usecase "Expedier une sous-commande" as UC10
+  usecase "Consulter le releve" as UC11
+  usecase "Moderer les boutiques" as UC12
+  usecase "Gerer categories / taux" as UC13
+  usecase "Mettre a jour le suivi" as UC14
+  usecase "Encaisser / verifier" as UC15
+}
+
+Visiteur --> UC1
+Visiteur --> UC2
+Client --> UC3
+Client --> UC4
+Client --> UC5
+Client --> UC6
+Client --> UC7
+Vendeur --> UC8
+Vendeur --> UC9
+Vendeur --> UC10
+Vendeur --> UC11
+Administrateur --> UC12
+Administrateur --> UC13
+Transporteur --> UC14
+Paiement --> UC15
+UC4 ..> UC5 : <<include>>
+UC10 ..> UC14 : <<include>>
+@enduml

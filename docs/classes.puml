@@ -1,0 +1,187 @@
+@startuml
+skinparam linetype ortho
+hide empty methods
+
+enum RoleUtilisateur { CLIENT; VENDEUR; ADMIN }
+enum StatutBoutique { EN_ATTENTE; VALIDEE; SUSPENDUE }
+enum EtatOffre { NEUF; OCCASION }
+enum StatutCommande { EN_ATTENTE_PAIEMENT; PAYEE; EXPIREE; ANNULEE; LIVREE }
+enum StatutSousCommande { EN_ATTENTE; PAYEE; EN_PREPARATION; EXPEDIEE; LIVREE }
+enum TypeMouvement { ENTREE; SORTIE; RESERVATION; LIBERATION; AJUSTEMENT }
+
+class Utilisateur {
+  id: Long
+  nom: String
+  email: String
+  motDePasseHash: String
+  telephone: String
+  role: RoleUtilisateur
+  inscrire()
+  authentifier()
+}
+
+class Adresse {
+  id: Long
+  libelle: String
+  ligne1: String
+  ville: String
+  parDefaut: boolean
+}
+
+class Boutique {
+  id: Long
+  nom: String
+  description: String
+  coordonneesReversement: String
+  statut: StatutBoutique
+  valider()
+  suspendre()
+  reactiver()
+}
+
+class TauxCommission {
+  id: Long
+  taux: BigDecimal
+  calculerMontant(BigDecimal): BigDecimal
+}
+
+class Categorie {
+  id: Long
+  nom: String
+  parenteId: Long
+  sousCategories: List<Categorie>
+}
+
+class Produit {
+  id: Long
+  nom: String
+  description: String
+  marque: String
+  attributs: Map<String,String>
+}
+
+class Offre {
+  id: Long
+  prix: BigDecimal
+  stockPhysique: int
+  stockReserve: int
+  seuilAlerte: int
+  version: int
+  etat: EtatOffre
+  getStockDisponible(): int
+  reserver(int)
+  liberer(int)
+  decrementationFinale(int)
+  activer()
+  desactiver()
+}
+
+class Panier {
+  id: Long
+  modifierQuantite(Long, int)
+  retirer(Long)
+  valider(): Commande
+}
+
+class LignePanier {
+  id: Long
+  quantite: int
+}
+
+class Commande {
+  id: Long
+  numero: String
+  creeLe: LocalDateTime
+  statut: StatutCommande
+  sousTotal: BigDecimal
+  figeeLe: LocalDateTime
+  calculerTotal(): BigDecimal
+  annuler()
+  expirer()
+  livrerSiComplete()
+}
+
+class LigneCommande {
+  id: Long
+  quantite: int
+  prixUnitaire: BigDecimal
+  sousTotal: BigDecimal
+  tauxCommission: BigDecimal
+  commission: BigDecimal
+  montantVendeur: BigDecimal
+  calculerCommission()
+}
+
+class SousCommande {
+  id: Long
+  numero: String
+  statut: StatutSousCommande
+  sousTotal: BigDecimal
+  payer()
+  preparer()
+  expedier()
+  livrer()
+}
+
+class MouvementStock {
+  id: Long
+  type: TypeMouvement
+  quantite: int
+  creeLe: LocalDateTime
+  reference: String
+}
+
+class Paiement {
+  id: Long
+  transactionId: String
+  montant: BigDecimal
+  statut: String
+  confirmeLe: LocalDateTime
+  confirmer()
+  rembourser()
+}
+
+class Expedition {
+  id: Long
+  transporteur: String
+  numeroSuivi: String
+  expedieeLe: LocalDateTime
+}
+
+class EvenementSuivi {
+  id: Long
+  statut: String
+  horodatage: LocalDateTime
+  commentaire: String
+}
+
+class Avis {
+  id: Long
+  note: int
+  commentaire: String
+  creeLe: LocalDateTime
+}
+
+Utilisateur "1" *-- "0..*" Adresse
+Utilisateur "1" -- "0..1" Boutique
+Utilisateur "1" -- "0..1" Panier
+Boutique "1" o-- "0..*" Offre
+Boutique "0..1" -- "0..1" TauxCommission
+Categorie "1" -- "0..*" Categorie : sous-categorie >
+Categorie "0..1" -- "0..1" TauxCommission
+Categorie "1" o-- "0..*" Produit
+Produit "1" *-- "1..*" Offre
+Panier "1" *-- "0..*" LignePanier
+LignePanier "*" --> "1" Offre
+Utilisateur "1" -- "0..*" Commande
+Commande "1" *-- "1..*" SousCommande
+SousCommande "1" *-- "1..*" LigneCommande
+Commande "1" *-- "0..1" Paiement
+Offre "1" -- "0..*" LigneCommande
+Offre "1" *-- "0..*" MouvementStock
+Boutique "1" -- "0..*" SousCommande
+SousCommande "1" *-- "0..1" Expedition
+Expedition "1" *-- "0..*" EvenementSuivi
+Utilisateur "1" -- "0..*" Avis
+LigneCommande "1" -- "0..1" Avis
+@enduml

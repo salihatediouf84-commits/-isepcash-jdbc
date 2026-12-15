@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Rapport J5 — Place de marché multi-vendeurs</title>
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #e8edf0; color: #20313a; font-family: Arial, Helvetica, sans-serif; }
+.page {
+  position: relative; width: 210mm; height: 297mm; margin: 0 auto 8mm;
+  padding: 16mm 17mm 17mm; overflow: hidden; background: #fff;
+  page-break-after: always; break-after: page;
+}
+.page:last-child { page-break-after: auto; break-after: auto; }
+.topline { display:flex; justify-content:space-between; color:#4d6873; font-size:8pt; text-transform:uppercase; letter-spacing:.08em; border-bottom:1px solid #cbd9dc; padding-bottom:3mm; margin-bottom:6mm; }
+h1,h2,h3 { color:#145c58; margin:0 0 4mm; }
+h1 { font-size:25pt; line-height:1.12; }
+h2 { font-size:19pt; line-height:1.18; }
+h3 { font-size:11pt; margin-top:4mm; margin-bottom:1.5mm; }
+p { margin:0 0 3mm; font-size:9.6pt; line-height:1.38; }
+ul,ol { margin:1.5mm 0 3mm 5mm; padding-left:4mm; }
+li { margin:0 0 1.5mm; font-size:9.2pt; line-height:1.32; }
+table { width:100%; border-collapse:collapse; margin:2mm 0 4mm; font-size:8.1pt; line-height:1.25; }
+th { background:#145c58; color:white; text-align:left; font-weight:700; }
+th,td { border:1px solid #cbd9dc; padding:1.8mm 2mm; vertical-align:top; }
+tr:nth-child(even) td { background:#f4f8f8; }
+table.compact { font-size:7.15pt; line-height:1.12; margin:1mm 0 2mm; }
+table.compact th,table.compact td { padding:.65mm 1.1mm; }
+.small { font-size:8pt; line-height:1.3; color:#4d6068; }
+.note { border-left:3px solid #d39b37; background:#fff8e9; padding:3mm 4mm; margin:3mm 0; font-size:9pt; line-height:1.35; }
+.good { border-left-color:#238268; background:#eef8f3; }
+.bad { border-left-color:#b8544b; background:#fff1ef; }
+.tag { display:inline-block; padding:1mm 2mm; border-radius:2mm; background:#e9f2f1; color:#145c58; font-weight:bold; font-size:8pt; }
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:5mm; }
+.box { border:1px solid #d4e0e1; border-radius:2mm; padding:3mm; margin:2mm 0; }
+.cover { display:flex; flex-direction:column; justify-content:center; background:linear-gradient(145deg,#113e43 0%,#145c58 58%,#248275 100%); color:#fff; }
+.cover h1,.cover h2,.cover h3 { color:#fff; }
+.cover .eyebrow { color:#e7c36e; font-weight:bold; letter-spacing:.15em; text-transform:uppercase; font-size:10pt; }
+.cover .sub { color:#e6f0ee; font-size:14pt; max-width:145mm; }
+.cover .line { width:30mm; height:2mm; background:#d9ad4b; margin:9mm 0; }
+.cover .meta { margin-top:24mm; border-top:1px solid #7ba29d; padding-top:5mm; color:#e6f0ee; font-size:10pt; line-height:1.7; }
+.cover .stamp { margin-top:8mm; color:#ffdf91; font-size:9pt; }
+.footer { position:absolute; left:17mm; right:17mm; bottom:8mm; border-top:1px solid #cbd9dc; padding-top:2mm; display:flex; justify-content:space-between; color:#647880; font-size:7.5pt; }
+.cover .footer { border-color:#7ba29d; color:#d5e5e2; }
+.diagram { border:1px solid #d4e0e1; background:#f8fbfb; padding:2mm; margin:3mm 0; }
+.diagram svg { width:100%; height:auto; display:block; }
+.code { font-family:Consolas,monospace; background:#f0f4f4; padding:2mm 3mm; font-size:8.4pt; line-height:1.35; overflow-wrap:anywhere; }
+.center { text-align:center; }
+.status { font-size:8pt; font-weight:bold; color:#8a5018; }
+.break { page-break-before:always; }
+@media screen { .page { box-shadow:0 2mm 8mm #aab8bc; } }
+@media print { body { background:#fff; } .page { margin:0; box-shadow:none; } }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <div class="eyebrow">ISEP Amadou Trawaré — Diamniadio</div>
+  <div class="line"></div>
+  <h1>Place de marché<br>multi-vendeurs</h1>
+  <p class="sub">Rapport de projet — Jalon J5 : restitution, réalisation et état des performances</p>
+  <div class="meta">
+    <strong>Projet Java desktop</strong><br>
+    Java 17 · Swing · JDBC · MySQL 8 · Maven<br>
+    Année académique 2026–2027<br>
+    Auteurs : à compléter par le binôme<br>
+    Encadrement : Département Informatique
+  </div>
+  <p class="stamp">Version de travail vérifiée sur le dépôt au 15 décembre 2026.<br>
+    Les mesures réelles de charge et la répartition des contributions restent à compléter.</p>
+  <div class="footer"><span>Rapport J5 — Place de marché multi-vendeurs</span><span>01</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span>Rapport J5</span><span>Synthèse</span></div>
+  <h2>Résumé exécutif</h2>
+  <p>Le projet réalise une application de bureau de commerce multi-vendeurs en Java standard. Les couches Swing, services, DAO JDBC et MySQL couvrent les principaux parcours : comptes et boutiques, catalogue et offres, panier, commande ventilée par vendeur, paiement simulé, commissions, expédition, suivi et documents commerciaux. Le dépôt contient aussi les modèles UML et le schéma relationnel.</p>
+  <p>Le principe central est la réservation atomique du stock au moment de la commande. La quantité réservée est distincte du stock physique; le paiement finalise ensuite la vente. Les tarifs et taux de commission sont enregistrés dans la commande afin de préserver l’historique commercial. Les DAO utilisent des requêtes préparées et les opérations multi-étapes passent par une transaction JDBC.</p>
+  <div class="note good"><strong>État vérifié :</strong> le build Maven Java 17 et les 12 tests unitaires s’exécutent avec succès. Ces tests sont principalement unitaires et ne remplacent pas une validation des parcours sur une instance MySQL.</div>
+  <div class="note bad"><strong>Limite déterminante :</strong> le peuplement et l’injecteur présents dans le dépôt ne satisfont pas encore les volumes ni le scénario prescrits par l’énoncé J4. Aucune campagne réelle avant/après optimisation n’a été exécutée; aucun p95 ne peut donc être annoncé.</div>
+  <h3>Lecture du rapport</h3>
+  <ul>
+    <li>Les chapitres 1 à 5 présentent l’analyse, les scénarios et les règles de gestion.</li>
+    <li>Les chapitres 6 à 10 décrivent la conception, le schéma, l’architecture et les transactions.</li>
+    <li>Les chapitres 11 à 14 exposent les intégrations, l’interface, la sécurité et les tests.</li>
+    <li>Les chapitres 15 et 16 donnent le bilan honnête de la charge et les travaux nécessaires pour obtenir des mesures valides.</li>
+  </ul>
+  <div class="footer"><span>Place de marché multi-vendeurs</span><span>02</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span>01 — Introduction</span><span>Contexte et objectifs</span></div>
+  <h2>1. Introduction</h2>
+  <h3>Contexte</h3>
+  <p>Les petits commerçants et artisans peuvent manquer de moyens pour maintenir seuls une présence de vente en ligne. Une place de marché mutualisée rassemble plusieurs vendeurs dans un catalogue commun et permet à un client d’acheter des offres de boutiques différentes au cours d’un même parcours. La plateforme doit conserver la responsabilité de chaque vendeur, sécuriser la disponibilité du stock et calculer la part de commission associée à chaque vente.</p>
+  <p>Le sujet impose une application de bureau Java sans framework applicatif, avec une interface Swing ou JavaFX, un accès JDBC à MySQL 8 et une construction Maven. Il combine donc des enjeux métier (commande multi-vendeurs, paiement, livraison) et des enjeux techniques (transactions, cohérence des stocks, droits, temps de réponse).</p>
+  <h3>Objectifs retenus</h3>
+  <div class="cols">
+    <div class="box"><strong>Objectifs métier</strong><p>Créer comptes et boutiques; publier produits/offres; rechercher; gérer le panier; passer, payer, suivre et annuler une commande selon son état; produire les documents utiles.</p></div>
+    <div class="box"><strong>Objectifs techniques</strong><p>Séparer modèle, DAO, services et UI; paramétrer SQL; borner les transactions; contrôler le rôle dans la couche service; rendre les transitions et calculs testables.</p></div>
+  </div>
+  <h3>Périmètre et méthode</h3>
+  <p>La réalisation suit les jalons J1 à J4 décrits dans l’énoncé : conception, cœur métier, intégrations, puis performance. Le présent rapport constitue la restitution J5. Il décrit l’état observé dans le dépôt et les validations réellement exécutées. Les fonctionnalités simulées sont identifiées comme telles; les campagnes dépendant d’un serveur MySQL ne sont pas présentées comme des résultats de test.</p>
+  <p>La plateforme ne traite pas de fonds réels : le paiement et le transporteur sont simulés. Le déploiement distant et l’exploitation de production sont hors du périmètre validé.</p>
+  <div class="footer"><span>Introduction</span><span>03</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span>02 — Analyse</span><span>Acteurs et besoins</span></div>
+  <h2>2. Analyse fonctionnelle</h2>
+  <p>Le modèle de cas d’utilisation distingue le visiteur, le client, le vendeur, l’administrateur et deux systèmes externes simulés. Le client hérite du parcours de visiteur : la recherche publique précède la connexion, tandis que le panier et les commandes exigent une identité autorisée.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 720 260" role="img" aria-label="Vue synthétique des acteurs et fonctions">
+      <rect x="200" y="12" width="500" height="230" rx="14" fill="#ffffff" stroke="#145c58" stroke-width="2"/>
+      <text x="450" y="34" text-anchor="middle" font-size="16" font-family="Arial" fill="#145c58">Place de marché</text>
+      <g font-family="Arial" font-size="12" fill="#20313a" text-anchor="middle">
+        <rect x="220" y="55" width="145" height="48" rx="8" fill="#e9f2f1" stroke="#6b9b94"/>
+        <text x="292" y="76">Catalogue public</text><text x="292" y="92">recherche / facettes</text>
+        <rect x="385" y="55" width="145" height="48" rx="8" fill="#e9f2f1" stroke="#6b9b94"/>
+        <text x="457" y="76">Client</text><text x="457" y="92">panier / commande</text>
+        <rect x="550" y="55" width="130" height="48" rx="8" fill="#e9f2f1" stroke="#6b9b94"/>
+        <text x="615" y="76">Vendeur</text><text x="615" y="92">offres / expédition</text>
+        <rect x="275" y="135" width="170" height="48" rx="8" fill="#fff5df" stroke="#d39b37"/>
+        <text x="360" y="156">Administrateur</text><text x="360" y="172">boutiques / taux</text>
+        <rect x="470" y="135" width="190" height="48" rx="8" fill="#fff5df" stroke="#d39b37"/>
+        <text x="565" y="156">Services simulés</text><text x="565" y="172">paiement / transport</text>
+      </g>
+      <g stroke="#7d969c" stroke-width="1.5" stroke-dasharray="4 4">
+        <path d="M75 74 L215 74"/><path d="M75 154 L270 154"/>
+        <path d="M75 214 L380 100"/><path d="M75 214 L545 100"/>
+      </g>
+      <g font-family="Arial" font-size="12" fill="#20313a">
+        <circle cx="48" cy="74" r="13" fill="#fff" stroke="#145c58" stroke-width="2"/>
+        <text x="48" y="105" text-anchor="middle">Visiteur</text>
+        <circle cx="48" cy="154" r="13" fill="#fff" stroke="#145c58" stroke-width="2"/>
+        <text x="48" y="185" text-anchor="middle">Admin</text>
+        <circle cx="48" cy="214" r="13" fill="#fff" stroke="#145c58" stroke-width="2"/>
+        <text x="48" y="244" text-anchor="middle">Client / vendeur</text>
+      </g>
+    </svg>
+  </div>
+  <table>
+    <thead><tr><th>Acteur</th><th>Responsabilités principales</th><th>Contrôle d’accès</th></tr></thead>
+    <tbody>
+      <tr><td>Visiteur</td><td>Parcourir et rechercher le catalogue; créer un compte.</td><td>Lecture publique limitée aux offres actives des boutiques validées.</td></tr>
+      <tr><td>Client</td><td>Adresses, panier, commande, paiement, suivi, avis.</td><td>Propriétaire de la commande, de l’adresse et de l’avis.</td></tr>
+      <tr><td>Vendeur</td><td>Boutique, offres, stock, préparation, expédition, relevé.</td><td>Autorisation revalidée côté service et DAO.</td></tr>
+      <tr><td>Administrateur</td><td>Modération et configuration de commissions.</td><td>Rôle ADMIN contrôlé avant les écritures concernées.</td></tr>
+    </tbody>
+  </table>
+  <div class="footer"><span>Analyse fonctionnelle</span><span>04</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span>03 — Scénarios</span><span>Passer une commande</span></div>
+  <h2>3. Cas d’utilisation : commander</h2>
+  <table>
+    <tbody>
+      <tr><th style="width:25%">Acteur principal</th><td>Client authentifié.</td></tr>
+      <tr><th>Préconditions</th><td>Panier non vide; adresse appartenant au client; offres actives; boutiques validées; stock suffisant au moment du verrouillage.</td></tr>
+      <tr><th>Déclencheur</th><td>Le client valide le panier et choisit une adresse de livraison.</td></tr>
+      <tr><th>Postcondition</th><td>Commande « EN_ATTENTE_PAIEMENT », sous-commandes par boutique, lignes tarifées et quantités réservées; panier vidé.</td></tr>
+    </tbody>
+  </table>
+  <h3>Scénario nominal</h3>
+  <ol>
+    <li>Le client consulte son panier, qui peut contenir des offres de plusieurs boutiques.</li>
+    <li>Le service vérifie son rôle et son identité puis lit les lignes du panier.</li>
+    <li>Les offres sont parcourues par identifiant croissant pour limiter les interblocages liés à un ordre de verrouillage différent.</li>
+    <li>Pour chaque ligne, la transaction verrouille l’offre, vérifie son état, la validation de la boutique et le stock disponible.</li>
+    <li>Le prix et le taux de commission applicables sont lus; la quantité est réservée et un mouvement est historisé.</li>
+    <li>Le service crée une sous-commande par vendeur et y enregistre le prix unitaire, le sous-total, le taux, la commission et le net vendeur.</li>
+    <li>Après validation de toutes les lignes, la transaction vide le panier et valide l’ensemble des écritures.</li>
+  </ol>
+  <h3>Scénarios alternatifs et erreurs</h3>
+  <ul>
+    <li><strong>Panier vide :</strong> une erreur métier explicite est renvoyée sans créer de commande.</li>
+    <li><strong>Stock insuffisant ou offre suspendue :</strong> l’exception provoque le rollback de toute la transaction; aucune réservation partielle ne doit rester.</li>
+    <li><strong>Deux validations concurrentes :</strong> le verrou de ligne sérialise la décision de stock; la seconde transaction recontrôle la quantité disponible.</li>
+    <li><strong>Erreur SQL à mi-parcours :</strong> rollback global; l’historique des mouvements est lui aussi transactionnel.</li>
+  </ul>
+  <div class="note">La durée de paiement est limitée à 15 minutes dans le flux de commande. Une tâche périodique recherche les commandes échues et libère leurs réservations.</div>
+  <div class="footer"><span>Cas d’utilisation</span><span>05</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span>04 — Scénarios</span><span>Payer la commande</span></div>
+  <h2>4. Cas d’utilisation : payer</h2>
+  <table>
+    <tbody>
+      <tr><th style="width:25%">Acteur principal</th><td>Client propriétaire de la commande.</td></tr>
+      <tr><th>Système externe</th><td>Passerelle simulée par l’interface <code>PasserellePaiement</code>.</td></tr>
+      <tr><th>Préconditions</th><td>Commande en attente de paiement, non expirée; réservation du stock encore valide.</td></tr>
+      <tr><th>Postcondition nominale</th><td>Paiement accepté, commande payée, stock physique et réservé décrémentés.</td></tr>
+    </tbody>
+  </table>
+  <h3>Scénario nominal</h3>
+  <ol>
+    <li>Le service vérifie le rôle, la propriété, le statut et l’échéance de la commande.</li>
+    <li>La passerelle initialise le paiement avec le numéro de commande comme clé d’idempotence.</li>
+    <li>Le résultat est relu auprès de la passerelle simulée; transaction, montant et référence sont comparés à la commande.</li>
+    <li>Dans une transaction MySQL, la commande est reverrouillée; le paiement unique est enregistré.</li>
+    <li>Chaque ligne confirme la réservation, le stock physique est diminué et les sous-commandes passent à l’état payé.</li>
+  </ol>
+  <h3>Alternatives et protections</h3>
+  <ul>
+    <li>Un paiement refusé ne modifie pas le stock.</li>
+    <li>Une transaction déjà traitée n’applique pas une seconde fois les effets; une transaction associée à une autre commande est rejetée.</li>
+    <li>Un paiement accepté mais incohérent sur son montant ou sa référence déclenche une tentative de remboursement et une erreur explicite.</li>
+    <li>Si la finalisation locale échoue après acceptation distante, le service tente une compensation par remboursement.</li>
+    <li>L’annulation payée passe par un état transitoire de remboursement; l’expédition est empêchée pendant cette phase.</li>
+  </ul>
+  <div class="note bad"><strong>Limite :</strong> le simulateur garde ses clés d’idempotence en mémoire. Ce comportement convient à une démonstration; il ne remplace ni une passerelle réelle, ni un stockage durable des clés chez le fournisseur.</div>
+  <p>Les transitions, les montants et les erreurs doivent être présentés lors de la démonstration sans confondre le simulateur interne avec un paiement en ligne réel.</p>
+  <div class="footer"><span>Cas d’utilisation</span><span>06</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span>05 — Traçabilité</span><span>Exigences et règles</span></div>
+  <h2>5. Traçabilité des exigences</h2>
+  <p>La table ci-dessous regroupe les identifiants EF-01 à EF-33 et les règles RG-01 à RG-15. « Présent » signifie que le dépôt contient une implémentation repérable; cela ne signifie pas que le parcours a été validé en intégration MySQL.</p>
+  <table>
+    <thead><tr><th>Références</th><th>Couverture dans le dépôt</th><th>État constaté</th></tr></thead>
+    <tbody>
+      <tr><td>EF-01 à 04<br>RG-15</td><td>Compte, authentification PBKDF2, demandes et modération de boutique, adresses.</td><td>Présent côté services; tests SQL d’intégration manquants.</td></tr>
+      <tr><td>EF-05 à 08<br>RG-01, 02</td><td>Catégories, produits, offres, plusieurs vendeurs; unicité offre/boutique/état.</td><td>Partiel : attributs produit et cas complets non validés par MySQL.</td></tr>
+      <tr><td>EF-09 à 12</td><td>Recherche textuelle, filtres, facettes, tri et pagination bornée.</td><td>Présent dans le DAO; ergonomie EF-30 et mesure restent partielles.</td></tr>
+      <tr><td>EF-13 à 15<br>RG-03, 07</td><td>Historique de mouvements, stock disponible, réserve, verrouillage et alerte.</td><td>Présent; course concurrente sur base réelle non mesurée.</td></tr>
+      <tr><td>EF-16 à 19<br>RG-04 à 06, 11</td><td>Panier multi-vendeurs, commande découpée, snapshot du prix, expiration et annulation.</td><td>Présent dans les services; parcours bout en bout à tester.</td></tr>
+      <tr><td>EF-20 à 24<br>RG-08 à 10</td><td>Passerelle simulée, confirmation idempotente, commission hiérarchique, relevé et remboursement.</td><td>Présent; aucune intégration fournisseur réelle.</td></tr>
+      <tr><td>EF-25 à 28<br>RG-12 à 14</td><td>Expédition, événements de suivi, livraison agrégée, avis unique après livraison.</td><td>Présent avec transporteur simulé; parcours MySQL non exécutés.</td></tr>
+      <tr><td>EF-29 à 33</td><td>Écrans par rôle, recherche publique et aperçus/impression des documents.</td><td>Partiel : pas de facettes en panneau latéral ni de tableaux de bord complets.</td></tr>
+    </tbody>
+  </table>
+  <div class="note">Cette synthèse doit être confrontée à chaque scénario de l’énoncé. En particulier, l’énoncé demande au moins un test par règle de gestion : la suite actuelle ne couvre pas encore chacune des quinze règles.</div>
+  <p>La correspondance structurelle entre tables, exigences et règles se trouve aussi dans <code>isepcash-jdbc/docs/modele_relationnel.md</code>. Le tableau du rapport ajoute une lecture de l’état effectif pour éviter d’assimiler modélisation, code et validation.</p>
+  <div class="footer"><span>Traçabilité EF/RG</span><span>07</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span>05 bis — Traçabilité</span><span>Identifiants EF-01 à EF-33</span></div>
+  <h2>5 bis. Détail des exigences fonctionnelles</h2>
+  <p>Cette table reprend individuellement chaque identifiant EF de l’énoncé. « Code » indique une implémentation repérable; « Partiel » indique une fonction incomplète ou une interface en deçà de la cible. Aucun état ne vaut recette MySQL.</p>
+  <table class="compact">
+    <thead><tr><th style="width:12%">ID</th><th style="width:43%">Fonction attendue</th><th>Observation sur le dépôt</th></tr></thead>
+    <tbody>
+      <tr><td>EF-01</td><td>Inscription client et connexion par email/mot de passe.</td><td>Code : CompteService, PBKDF2, écran Swing.</td></tr>
+      <tr><td>EF-02</td><td>Demande d’ouverture de boutique.</td><td>Code : service et formulaire vendeur.</td></tr>
+      <tr><td>EF-03</td><td>Validation, suspension et réactivation par admin.</td><td>Code : modération par rôle.</td></tr>
+      <tr><td>EF-04</td><td>Adresses multiples, une adresse par défaut.</td><td>Code : service et DAO d’adresse.</td></tr>
+      <tr><td>EF-05</td><td>Arbre de catégories géré par admin.</td><td>Code : auto-référence et création de catégorie.</td></tr>
+      <tr><td>EF-06</td><td>Fiche produit avec attributs nommés.</td><td>Partiel : produit et attributs en schéma/recherche; gestion complète à confirmer.</td></tr>
+      <tr><td>EF-07</td><td>Produit vendu par plusieurs boutiques au prix/état/stock propre.</td><td>Code : table offre et associations multiples.</td></tr>
+      <tr><td>EF-08</td><td>Activation et désactivation par le vendeur.</td><td>Code : méthode de service d’offre.</td></tr>
+      <tr><td>EF-09</td><td>Recherche plein texte nom/description.</td><td>Code : FULLTEXT et MATCH/AGAINST MySQL.</td></tr>
+      <tr><td>EF-10</td><td>Filtres combinables, dont catégorie, prix, vendeur, marque, attribut, stock, note.</td><td>Code : critères et filtres paramétrés; UI simplifiée.</td></tr>
+      <tr><td>EF-11</td><td>Facettes avec nombre de résultats.</td><td>Code : DAO calcule les comptes; affichage à améliorer.</td></tr>
+      <tr><td>EF-12</td><td>Tri et pagination obligatoires.</td><td>Code : enum de tri, page plafonnée à 50.</td></tr>
+      <tr><td>EF-13</td><td>Ajustement vendeur et historique de stock.</td><td>Code : StockService, mouvement_stock.</td></tr>
+      <tr><td>EF-14</td><td>Réserver à la commande, décrémenter au paiement.</td><td>Code : transactions et finalisation séparée.</td></tr>
+      <tr><td>EF-15</td><td>Trace d’alerte sous le seuil.</td><td>Code : avertissement journalisé lors de l’ajustement.</td></tr>
+      <tr><td>EF-16</td><td>Ajouter, modifier, retirer des offres au panier.</td><td>Code service : oui; actions UI non exhaustives.</td></tr>
+      <tr><td>EF-17</td><td>Commande ventilée automatiquement par vendeur.</td><td>Code : une sous-commande par boutique.</td></tr>
+      <tr><td>EF-18</td><td>Historique client et sous-commandes vendeur.</td><td>Code : DAO/service et écrans de consultation.</td></tr>
+      <tr><td>EF-19</td><td>Annulation avant expédition.</td><td>Code : vérification d’état et libération du stock.</td></tr>
+      <tr><td>EF-20</td><td>Paiement en mode test ou simulateur.</td><td>Code : simulateur via PasserellePaiement.</td></tr>
+      <tr><td>EF-21</td><td>Vérifier transaction et mettre à jour la commande.</td><td>Code : statut, montant, référence revérifiés.</td></tr>
+      <tr><td>EF-22</td><td>Commission calculée par ligne.</td><td>Code : taux applicable et instantané enregistré.</td></tr>
+      <tr><td>EF-23</td><td>Relevé vendeur par période.</td><td>Code : agrégat brut, commissions, net.</td></tr>
+      <tr><td>EF-24</td><td>Remboursement d’une commande payée annulée.</td><td>Code : statut transitoire et compensation simulée.</td></tr>
+      <tr><td>EF-25</td><td>Créer une expédition vendeur.</td><td>Code : transporteur et référence de suivi.</td></tr>
+      <tr><td>EF-26</td><td>Événements de suivi horodatés simulés.</td><td>Code : événements préparée, transit, livrée.</td></tr>
+      <tr><td>EF-27</td><td>Consultation du suivi par le client.</td><td>Code : liste des colis et historique.</td></tr>
+      <tr><td>EF-28</td><td>Avis après livraison, note 1–5.</td><td>Code : contrôle métier et unicité en base.</td></tr>
+      <tr><td>EF-29</td><td>Écrans par rôle et catalogue public.</td><td>Code : écrans Swing dédiés; recherche visiteur.</td></tr>
+      <tr><td>EF-30</td><td>Filtres latéraux, facettes et résultats paginés.</td><td>Partiel : critères et facettes présents, UI en dialogues.</td></tr>
+      <tr><td>EF-31</td><td>Tableaux de bord vendeur et administrateur.</td><td>Partiel : actions disponibles, indicateurs/dashboard absents.</td></tr>
+      <tr><td>EF-32</td><td>Aperçu et impression des quatre documents.</td><td>Code : facture, bon, étiquette, relevé.</td></tr>
+      <tr><td>EF-33</td><td>En-tête, numéro, date, lignes, totaux et PDF possible.</td><td>Code : mise en forme et dialogue imprimante système.</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Les preuves automatisées sont listées au chapitre 14. Les lignes marquées « Code » nécessitent encore des tests d’intégration de leurs requêtes et transitions.</p>
+  <div class="footer"><span>Index EF</span><span>08</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span>06 — Conception</span><span>Modèle de classes</span></div>
+  <h2>6. Conception orientée domaine</h2>
+  <p>Le diagramme de classes source est <code>docs/classes.puml</code>. Le domaine s’organise autour des entités utilisateur, boutique, catalogue et offre, puis autour du panier et du cycle commande-paiement-livraison. Les enums matérialisent les rôles, états d’offres, boutiques et commandes.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 720 300" role="img" aria-label="Relations principales du modèle métier">
+      <g font-family="Arial" font-size="11" text-anchor="middle" fill="#20313a">
+        <rect x="18" y="25" width="130" height="52" rx="7" fill="#e9f2f1" stroke="#145c58"/><text x="83" y="47">Utilisateur</text><text x="83" y="64">rôle / identité</text>
+        <rect x="190" y="25" width="130" height="52" rx="7" fill="#e9f2f1" stroke="#145c58"/><text x="255" y="47">Boutique</text><text x="255" y="64">vendeur / statut</text>
+        <rect x="365" y="25" width="130" height="52" rx="7" fill="#e9f2f1" stroke="#145c58"/><text x="430" y="47">Produit</text><text x="430" y="64">catégorie / attributs</text>
+        <rect x="545" y="25" width="150" height="52" rx="7" fill="#fff5df" stroke="#d39b37"/><text x="620" y="47">Offre</text><text x="620" y="64">prix / stock / état</text>
+        <rect x="18" y="135" width="130" height="52" rx="7" fill="#e9f2f1" stroke="#145c58"/><text x="83" y="157">Panier</text><text x="83" y="174">lignes d’achat</text>
+        <rect x="190" y="135" width="150" height="52" rx="7" fill="#dff0eb" stroke="#238268"/><text x="265" y="157">Commande</text><text x="265" y="174">total / état</text>
+        <rect x="390" y="135" width="150" height="52" rx="7" fill="#dff0eb" stroke="#238268"/><text x="465" y="157">SousCommande</text><text x="465" y="174">une par boutique</text>
+        <rect x="585" y="135" width="110" height="52" rx="7" fill="#dff0eb" stroke="#238268"/><text x="640" y="157">Ligne</text><text x="640" y="174">prix figé</text>
+        <rect x="190" y="238" width="150" height="45" rx="7" fill="#fff5df" stroke="#d39b37"/><text x="265" y="265">Paiement</text>
+        <rect x="390" y="238" width="150" height="45" rx="7" fill="#fff5df" stroke="#d39b37"/><text x="465" y="265">Expédition / suivi</text>
+      </g>
+      <g stroke="#759096" stroke-width="1.5">
+        <path d="M148 51H190"/><path d="M320 51H365"/><path d="M495 51H545"/>
+        <path d="M83 77V135"/><path d="M148 161H190"/><path d="M340 161H390"/>
+        <path d="M540 161H585"/><path d="M265 187V238"/><path d="M465 187V238"/>
+        <path d="M620 77V135"/><path d="M255 77V110H620V77"/>
+      </g>
+    </svg>
+  </div>
+  <table>
+    <thead><tr><th>Agrégat</th><th>Rôle métier</th><th>Relations clés</th></tr></thead>
+    <tbody>
+      <tr><td>Catalogue</td><td>Produit décrit ce qui est vendu; offre porte le prix, le vendeur, l’état et le stock.</td><td>Un produit peut être associé aux offres de plusieurs boutiques.</td></tr>
+      <tr><td>Panier</td><td>Intention d’achat modifiable avant validation.</td><td>Chaque ligne référence une offre; une commande regroupe les lignes.</td></tr>
+      <tr><td>Commande</td><td>Un seul paiement client, plusieurs sous-commandes vendeurs.</td><td>Chaque ligne conserve son prix et son instantané de commission.</td></tr>
+      <tr><td>Livraison</td><td>La sous-commande est expédiée séparément.</td><td>Une expédition possède des événements horodatés.</td></tr>
+    </tbody>
+  </table>
+  <div class="footer"><span>Conception métier</span><span>09</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span>07 — Conception</span><span>Modèle relationnel</span></div>
+  <h2>7. Schéma MySQL</h2>
+  <p>Le schéma InnoDB est normalisé autour de l’utilisateur, de l’offre et des agrégats de commande. Les clés étrangères imposent les liens de propriété; les contraintes uniques évitent certains doublons métier. Les montants utilisent <code>DECIMAL(12,2)</code>, les horodatages une précision adaptée aux événements.</p>
+  <table>
+    <thead><tr><th>Ensemble</th><th>Tables</th><th>Contraintes et index principaux</th></tr></thead>
+    <tbody>
+      <tr><td>Identité</td><td>utilisateur, adresse, boutique</td><td>email unique; boutique unique par utilisateur; FK propriétaire.</td></tr>
+      <tr><td>Catalogue</td><td>categorie, produit, attribut_produit, produit_attribut, offre</td><td>auto-référence catégorie; index FULLTEXT nom/description; offre unique par boutique, produit, état.</td></tr>
+      <tr><td>Stock et panier</td><td>mouvement_stock, panier, ligne_panier</td><td>panier unique par client; ligne unique par panier/offre; quantité positive.</td></tr>
+      <tr><td>Commande</td><td>commande, sous_commande, ligne_commande</td><td>numéros uniques; FK adresse/client; instantanés tarifaires et commission.</td></tr>
+      <tr><td>Après commande</td><td>paiement, expedition, evenement_suivi, avis</td><td>transaction paiement unique; une expédition par sous-commande; avis unique par ligne/client.</td></tr>
+      <tr><td>Configuration</td><td>taux_commission</td><td>taux borné de 0 à 1; portée plateforme, boutique ou catégorie.</td></tr>
+    </tbody>
+  </table>
+  <h3>Choix de mapping</h3>
+  <ul>
+    <li>Les énumérations Java correspondent à des colonnes ENUM MySQL afin de borner les états persistés.</li>
+    <li>L’association produit-attribut est portée par une table d’association avec valeur propre à chaque produit.</li>
+    <li>La catégorie est auto-référencée; la commande multi-vendeurs se matérialise par sous_commande.</li>
+    <li>Les taux de commission et les prix sont recopiés au niveau de la ligne de commande pour garantir l’historique.</li>
+  </ul>
+  <div class="note bad">Attention : <code>schema.sql</code> commence par supprimer les tables métier avec les clés étrangères désactivées. C’est un script de réinitialisation de base de développement, pas une migration à exécuter sur des données à conserver.</div>
+  <p>Le script complet est <code>isepcash-jdbc/schema.sql</code>; le résumé des tables et contraintes est dans <code>docs/modele_relationnel.md</code>.</p>
+  <div class="footer"><span>Conception relationnelle</span><span>10</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span>08 — Architecture</span><span>Couches logicielles</span></div>
+  <h2>8. Architecture et packages</h2>
+  <div class="diagram">
+    <svg viewBox="0 0 720 205" role="img" aria-label="Architecture en couches">
+      <g font-family="Arial" text-anchor="middle">
+        <rect x="45" y="22" width="630" height="35" rx="6" fill="#e9f2f1" stroke="#145c58"/>
+        <text x="360" y="45" font-size="14" fill="#145c58">Interface Swing — ui</text>
+        <rect x="45" y="72" width="630" height="35" rx="6" fill="#dff0eb" stroke="#238268"/>
+        <text x="360" y="95" font-size="14" fill="#145c58">Services métier / autorisations / transactions</text>
+        <rect x="45" y="122" width="630" height="35" rx="6" fill="#fff5df" stroke="#d39b37"/>
+        <text x="360" y="145" font-size="14" fill="#614d24">DAO JDBC — PreparedStatement — modèle</text>
+        <rect x="45" y="172" width="630" height="25" rx="6" fill="#edf1f3" stroke="#718890"/>
+        <text x="360" y="190" font-size="12" fill="#40545b">MySQL 8 / InnoDB</text>
+        <g stroke="#799097" stroke-width="2" marker-end="url(#arrow)">
+          <path d="M360 57V70"/><path d="M360 107V120"/><path d="M360 157V170"/>
+        </g>
+        <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="#799097"/></marker></defs>
+      </g>
+    </svg>
+  </div>
+  <table>
+    <thead><tr><th>Package</th><th>Responsabilité</th><th>Exemples</th></tr></thead>
+    <tbody>
+      <tr><td><code>modele</code></td><td>Records, enums, résultats et exceptions métier.</td><td>Offre, LigneCommande, CritereRecherche.</td></tr>
+      <tr><td><code>dao</code></td><td>SQL paramétré, mapping des résultats et verrous.</td><td>CommandeDaoJdbc, StockDaoJdbc.</td></tr>
+      <tr><td><code>service</code></td><td>Cas d’usage, validation, autorisation et orchestration.</td><td>CommandeService, PaiementService.</td></tr>
+      <tr><td><code>util</code></td><td>Ouverture de connexions, transactions et hachage.</td><td>ConnexionProvider, TransactionsJdbc.</td></tr>
+      <tr><td><code>ui</code></td><td>Fenêtre par rôle, travail hors EDT et impression.</td><td>ApplicationSwing, ApercuImpression.</td></tr>
+      <tr><td><code>outil</code></td><td>Commandes de peuplement et de charge J4.</td><td>PeuplementDemo, InjecteurCharge.</td></tr>
+    </tbody>
+  </table>
+  <p>Le point de connexion JDBC est encapsulé par <code>ConnexionProvider</code>, ce qui permet aux services de dépendre d’une abstraction légère. Les transactions sont partagées par <code>TransactionsJdbc</code>. Les écrans appellent les services et ne construisent pas directement le SQL.</p>
+  <p>La séparation améliore la testabilité, mais le dépôt n’emploie pas encore de pool de connexions. Les accès ouvrent une connexion JDBC à la demande; l’injecteur ouvre une connexion par worker. Un pool configuré et limité est recommandé avant une campagne de 100 workers.</p>
+  <div class="footer"><span>Architecture</span><span>11</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span>09 — Transactions</span><span>Cohérence et concurrence</span></div>
+  <h2>9. Transactions et stock</h2>
+  <p>Le stock disponible est calculé par <code>stock_physique - stock_reserve</code>. La réservation n’enlève pas immédiatement le stock physique : elle empêche qu’une autre commande utilise la même unité pendant la fenêtre de paiement. À la confirmation, les deux compteurs diminuent; à l’expiration ou à l’annulation sans paiement, la réservation est libérée.</p>
+  <h3>Chemin critique en base</h3>
+  <ol>
+    <li><code>TransactionsJdbc</code> ouvre la connexion, désactive l’autocommit puis valide ou annule le travail.</li>
+    <li><code>StockDaoJdbc</code> lit l’offre avec <code>SELECT ... FOR UPDATE</code>, vérifie le stock et le statut de la boutique.</li>
+    <li>La modification inclut la version de ligne dans le <code>WHERE</code> et incrémente <code>version</code>.</li>
+    <li>Un mouvement est écrit dans la même transaction que le changement de stock.</li>
+  </ol>
+  <div class="box">
+    <p class="code">disponible = stock_physique − stock_reserve<br>
+réserver(q) : stock_reserve += q, si disponible ≥ q<br>
+payer(q) : stock_physique -= q et stock_reserve -= q</p>
+  </div>
+  <h3>Ordonnancement et expiration</h3>
+  <p>Lors de la validation, les lignes du panier sont triées par identifiant d’offre avant verrouillage. L’ordre stable réduit le risque de deadlock lorsque deux paniers partagent plusieurs offres. La commande est limitée dans le temps; la tâche périodique sélectionne les commandes expirées puis reverrouille chaque commande avant de libérer ses lignes. Le statut est revérifié pour éviter d’expirer une commande déjà payée.</p>
+  <h3>État des preuves</h3>
+  <p>Les tests actuels vérifient des invariants métier en mémoire et l’injecteur J4 exerce les verrous JDBC lorsque lancé contre MySQL. Aucune exécution MySQL n’a été réalisée dans le cadre de ce rapport; la sérialisation des transactions et l’absence de survente restent à démontrer par un test d’intégration et par le scénario multi-thread de l’énoncé.</p>
+  <div class="footer"><span>Transactions et concurrence</span><span>12</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span>10 — Réalisation</span><span>Catalogue et commissions</span></div>
+  <h2>10. Recherche et revenus vendeurs</h2>
+  <h3>Recherche à facettes</h3>
+  <p>La requête catalogue associe offre, produit, boutique, catégorie et note moyenne. Le texte utilise l’index FULLTEXT MySQL sur le nom et la description en mode booléen. Les filtres sont construits selon les critères validés puis leurs valeurs sont liées par <code>PreparedStatement</code>. Le tri provient d’une énumération, tandis que taille de page et offset sont contrôlés, avec une page maximale de 50 résultats.</p>
+  <p>Les facettes calculent des comptes pour catégorie, vendeur, marque, disponibilité, tranche de prix, note moyenne et attributs de produit. Pour une facette, son propre filtre est retiré afin de présenter les choix possibles dans le contexte des autres filtres. Les tranches de prix sont actuellement des intervalles fixes de 5 000 unités monétaires.</p>
+  <div class="note">La requête de recherche et les requêtes de facettes sont réalisées sur le DAO. Le coût total doit être mesuré sur un grand jeu de données : chaque facette déclenche une requête supplémentaire et les valeurs d’attributs peuvent accroître le nombre d’agrégations.</div>
+  <h3>Commission et relevé</h3>
+  <p>Le taux appliqué est choisi dans l’ordre suivant : taux spécifique à la boutique, taux de catégorie, taux de plateforme (10 % par défaut). Le calcul reste en <code>BigDecimal</code> et la ligne de commande conserve sous-total, taux, commission et montant net. Les taux configurables sont validés dans l’intervalle [0,1]. Le relevé agrège chiffre d’affaires, commissions et net vendeur sur une période.</p>
+  <p>Cette photographie de la commission rend les anciennes commandes cohérentes si l’administrateur change ensuite un taux. Le relevé exclut les commandes annulées ou expirées.</p>
+  <div class="footer"><span>Catalogue et commissions</span><span>13</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span>11 — Réalisation</span><span>Paiement, livraison, documents</span></div>
+  <h2>11. Intégrations métier</h2>
+  <div class="cols">
+    <div>
+      <h3>Paiement</h3>
+      <p>L’interface <code>PasserellePaiement</code> isole le fournisseur. Le simulateur retourne une référence et un identifiant transactionnel; la confirmation recoupe statut, montant et numéro de commande. La clé d’idempotence rend les appels répétés reproductibles durant le processus. La commande et le paiement sont verrouillés avant de finaliser le stock.</p>
+      <h3>Commission</h3>
+      <p>Les règles de taux sont gérées séparément du calcul par ligne. Le taux retenu est stocké avec l’achat; la configuration future n’altère pas les montants historiques.</p>
+    </div>
+    <div>
+      <h3>Transport</h3>
+      <p>Le vendeur prépare une sous-commande, crée une expédition et peut demander la prochaine mise à jour au simulateur de transporteur. Les événements horodatés sont persistés; la commande parent passe à livrée lorsque toutes ses sous-commandes sont livrées.</p>
+      <h3>Avis</h3>
+      <p>Le service contrôle la note et le DAO vérifie l’appartenance à une ligne livrée ainsi que l’unicité de l’avis par client et ligne.</p>
+    </div>
+  </div>
+  <h3>Documents commerciaux</h3>
+  <p>Le service de documents prépare facture client, bon de préparation, étiquette d’expédition et relevé vendeur. Les données sont lues hors du thread d’interface via <code>SwingWorker</code>; l’aperçu apparaît avant le dialogue d’impression. Le rendu mentionne l’enseigne textuelle, le numéro, la date, le destinataire, les lignes et les totaux. L’enregistrement PDF dépend de l’imprimante virtuelle configurée sur le poste.</p>
+  <div class="note bad"><strong>Validation manquante :</strong> aucun scénario complet (commande multi-vendeurs → paiement → livraison → avis → impression) n’a été exécuté contre MySQL dans cette session. Le rapport ne revendique donc pas une recette fonctionnelle de bout en bout.</div>
+  <div class="footer"><span>Intégrations</span><span>14</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span>12 — Interface</span><span>Parcours et ergonomie</span></div>
+  <h2>12. Interface graphique</h2>
+  <p>L’application principale est une fenêtre Swing. Avant connexion, l’utilisateur peut créer un compte, se connecter ou lancer une recherche publique. Une connexion réussie construit un espace adapté au rôle. Les opérations longues sont exécutées avec <code>SwingWorker</code>; la tâche planifiée d’expiration est isolée du thread graphique.</p>
+  <table>
+    <thead><tr><th>Espace</th><th>Actions présentes dans l’écran</th><th>Points à compléter</th></tr></thead>
+    <tbody>
+      <tr><td>Client</td><td>Adresse, panier, commande, paiement, annulation, colis, avis, facture.</td><td>Présentation plus détaillée des états et du contenu de panier.</td></tr>
+      <tr><td>Vendeur</td><td>Offres, stock, préparation, expédition, suivi, sous-commandes, bon, étiquette, relevé.</td><td>Tableau de bord chiffré, alertes de seuil visibles et filtres de sous-commandes.</td></tr>
+      <tr><td>Administrateur</td><td>Modération des boutiques, création catalogue, configuration de commission.</td><td>Indicateurs de commissions et file de demandes à valider.</td></tr>
+      <tr><td>Visiteur</td><td>Recherche textuelle et saisie de critères simples.</td><td>Facettes latérales et résultats paginés sous forme de grille/tableau.</td></tr>
+    </tbody>
+  </table>
+  <h3>État des captures</h3>
+  <p>Une capture authentique des écrans après connexion n’est pas incluse : elle doit être réalisée sur une base de démonstration peuplée, puis intégrée par le binôme. Les maquettes ou illustrations du rapport ne sont pas présentées comme des captures de l’application. Les interactions de recherche utilisent actuellement des boîtes de dialogue successives; ce choix valide les services mais ne correspond pas à l’ergonomie cible d’un panneau de facettes.</p>
+  <div class="box"><strong>Critère de recette recommandé</strong><p>Faire une capture par rôle, une recherche avec facettes, une commande à deux vendeurs et un aperçu de facture; annoter chaque image avec le scénario, l’acteur et le résultat observé.</p></div>
+  <div class="footer"><span>Interface graphique</span><span>15</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span>13 — Qualité</span><span>Sécurité et exigences non fonctionnelles</span></div>
+  <h2>13. Sécurité et fiabilité</h2>
+  <h3>Mesures présentes</h3>
+  <ul>
+    <li>Les mots de passe sont hachés avec PBKDF2-HMAC-SHA-256, sel aléatoire et 210 000 itérations. Les mots de passe ne sont pas stockés en clair.</li>
+    <li>Les DAO utilisent <code>PreparedStatement</code> et ferment connexions, statements et résultats avec <code>try-with-resources</code>.</li>
+    <li>Les services vérifient le rôle de l’utilisateur et les DAO d’autorisation confirment les droits persistés sur les actions sensibles.</li>
+    <li>Les règles métier valident les montants, notes, taux de commission, pagination, état de commande et propriété vendeur.</li>
+    <li>Le stock, les mouvements et les transitions multi-écritures sont encapsulés dans des transactions.</li>
+  </ul>
+  <h3>Risques et limites</h3>
+  <ul>
+    <li>Le fichier de connexion de développement est dans les ressources; les identifiants doivent être externalisés et remplacés avant tout partage ou déploiement.</li>
+    <li>Aucun pool de connexions, mécanisme de rotation de secrets, journal d’audit des actions d’administration ou politique de sauvegarde n’est livré.</li>
+    <li>Le simulateur de paiement conserve son état en mémoire; un redémarrage ne constitue pas un scénario fournisseur durable.</li>
+    <li>Le script de schéma détruit les tables existantes; son usage doit être limité aux bases jetables de développement.</li>
+  </ul>
+  <h3>Exigences de performance non fonctionnelles</h3>
+  <p>L’énoncé fixe une cible de p95 inférieur à 500 ms pour la recherche à facettes après optimisation. La valeur n’est pas mesurée dans le rapport. La cible dépend de la taille des données, du matériel, de la version MySQL, du cache chaud/froid et de la concurrence; elle doit être accompagnée d’un protocole reproductible et non déduite d’un lancement local isolé.</p>
+  <div class="footer"><span>Sécurité et qualité</span><span>16</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span>14 — Vérification</span><span>Tests exécutés</span></div>
+  <h2>14. Stratégie et résultats de tests</h2>
+  <p>La commande exécutée est <code>mvn clean test package</code> depuis le répertoire Maven. Elle compile avec Java 17 et produit le JAR non ombré. Résultat observé : 12 tests, zéro échec, zéro erreur.</p>
+  <table>
+    <thead><tr><th>Classe de test</th><th>Nombre</th><th>Objet</th></tr></thead>
+    <tbody>
+      <tr><td>LigneCommandeTest</td><td>1</td><td>Calculs et cohérence des lignes.</td></tr>
+      <tr><td>OffreTest</td><td>3</td><td>Invariants du modèle d’offre et du stock.</td></tr>
+      <tr><td>HachageMotsDePasseTest</td><td>1</td><td>Vérification PBKDF2.</td></tr>
+      <tr><td>CritereRechercheTest</td><td>2</td><td>Pagination bornée et fourchette de prix.</td></tr>
+      <tr><td>SimulateurPaiementTest</td><td>2</td><td>Idempotence d’initiation et remboursement.</td></tr>
+      <tr><td>SimulateurTransporteurTest</td><td>1</td><td>Progression du suivi jusqu’à livraison.</td></tr>
+      <tr><td>InjecteurChargeTest</td><td>2</td><td>Analyse des paramètres et limites de charge.</td></tr>
+      <tr><th>Total</th><th>12</th><th>Succès</th></tr>
+    </tbody>
+  </table>
+  <h3>Portée de la preuve</h3>
+  <p>Les tests portent surtout sur des modèles et simulateurs sans dépendance MySQL. Les tests de services décrits dans l’énoncé — règles RG-01 à RG-15, autorisations, transactions, rollback et concurrence JDBC — ne sont pas tous présents. Un test concurrent en mémoire ne démontre pas à lui seul l’isolation réelle d’InnoDB. Les erreurs SQL, le mapping de chaque requête, l’expiration et les documents doivent être validés en intégration.</p>
+  <div class="note">Avant livraison, ajouter un profil de test configuré avec une base MySQL jetable, charger le schéma, exécuter les tests de services, puis nettoyer les données du profil. Ne jamais utiliser le schéma destructif sur une base utilisateur.</div>
+  <div class="footer"><span>Tests</span><span>17</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span>15 — Performance</span><span>Audit du jalon J4</span></div>
+  <h2>15. Campagne de charge : conformité</h2>
+  <p>L’énoncé demande une campagne avant/après optimisation et prescrit un volume conséquent. Le dépôt possède un premier outil d’injection mais il exerce une seule opération de réservation de stock. Il ne faut pas le confondre avec le scénario complet de charge de l’énoncé.</p>
+  <table>
+    <thead><tr><th>Exigence J4</th><th>Attendu</th><th>État du code livré</th></tr></thead>
+    <tbody>
+      <tr><td>Peuplement JDBC par lots</td><td>Au moins 50 vendeurs, 20 000 produits, 50 000 offres et 10 000 commandes.</td><td><span class="status">NON CONFORME :</span> outil idempotent de démo : 2 vendeurs, 4 produits, 5 offres et jusqu’à 500 clients; aucune commande générée; pas de génération par lots.</td></tr>
+      <tr><td>Concurrence</td><td>100 threads pendant 5 minutes.</td><td><span class="status">PARTIEL :</span> nombre de workers configurable, plafonné à 64; opérations bornées en quantité, sans durée fixe.</td></tr>
+      <tr><td>Mix métier</td><td>70 % recherche, 20 % détail produit, 10 % passage de commande, via services.</td><td><span class="status">NON CONFORME :</span> réservations directes via DAO; aucun appel de recherche, détail ou service de commande.</td></tr>
+      <tr><td>Statistiques</td><td><code>System.nanoTime()</code>, p95 et taux d’erreur calculés par le programme.</td><td><span class="status">PARTIEL :</span> durée, débit, latence moyenne, réservations réussies et stock insuffisant; pas de p95 ni de taux d’erreur agrégé.</td></tr>
+      <tr><td>Comparaison et preuve</td><td>Campagne sans puis avec optimisation, tableaux, graphiques et EXPLAIN.</td><td><span class="status">NON EXÉCUTÉ :</span> aucun chiffre réel ni plan EXPLAIN disponible.</td></tr>
+    </tbody>
+  </table>
+  <div class="note bad"><strong>Conclusion J4 :</strong> l’outil actuel constitue un test de contention du stock et un point de départ, pas une campagne conforme au cahier des charges. Cette limite est volontairement exposée dans le rapport afin de ne pas fabriquer de résultats.</div>
+  <p>La charge SQL n’a pas été lancée sur une base de mesure pendant la rédaction. Les seules validations exécutées sont la compilation, les tests unitaires et l’aide CLI de l’injecteur.</p>
+  <div class="footer"><span>Performance — conformité</span><span>18</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span>16 — Performance</span><span>Protocole et résultats</span></div>
+  <h2>16. Résultats, optimisation et suite</h2>
+  <table>
+    <thead><tr><th>Indicateur</th><th>Campagne de référence</th><th>Après optimisation</th><th>Cible énoncé</th></tr></thead>
+    <tbody>
+      <tr><td>p95 recherche à facettes</td><td>Non mesuré</td><td>Non mesuré</td><td>&lt; 500 ms</td></tr>
+      <tr><td>Débit (opérations/s)</td><td>Non mesuré sur scénario J4</td><td>Non mesuré</td><td>À établir</td></tr>
+      <tr><td>Taux d’erreur</td><td>Non mesuré selon le mix J4</td><td>Non mesuré</td><td>À définir et justifier</td></tr>
+      <tr><td>EXPLAIN des requêtes de recherche</td><td>Non collecté</td><td>Non collecté</td><td>Plans analysés et archivés</td></tr>
+    </tbody>
+  </table>
+  <h3>Protocole nécessaire pour compléter le rapport</h3>
+  <ol>
+    <li>Créer un environnement MySQL dédié; peupler précisément les volumes du sujet par JDBC et <code>executeBatch()</code>.</li>
+    <li>Enregistrer les versions du JDK, MySQL, Maven, système, CPU, RAM, stockage et paramètres de cache.</li>
+    <li>Faire un échauffement, puis exécuter au moins trois campagnes identiques de 5 minutes, 100 workers, même graine et mix 70/20/10 par les services.</li>
+    <li>Mesurer chaque requête par <code>System.nanoTime()</code>; calculer p50, p95, p99, débit et erreurs métier/techniques séparément.</li>
+    <li>Collecter <code>EXPLAIN ANALYZE</code> sur les requêtes de facettes; documenter les index ou réécritures, puis répéter sans modifier le scénario.</li>
+  </ol>
+  <h3>Pistes à évaluer, sans les déclarer déjà mesurées</h3>
+  <p>Examiner les plans FULLTEXT et les agrégations répétées de facettes; vérifier les index composites selon les filtres observés; envisager un pool borné pour réduire le coût d’ouverture des connexions; n’introduire un cache qu’avec stratégie d’invalidation cohérente. Toute optimisation devra préserver les comptes de facettes et l’isolation des données par vendeur.</p>
+  <div class="footer"><span>Performance — protocole</span><span>19</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span>17 — Bilan</span><span>Conclusion et perspectives</span></div>
+  <h2>17. Bilan du projet</h2>
+  <p>Le dépôt met en place une base structurée pour une place de marché multi-vendeurs en Java/Swing/JDBC. Les choix les plus importants sont la séparation en couches, le recours aux requêtes préparées, la conservation des montants historiques, la réservation transactionnelle du stock et l’isolation des intégrations externes derrière des simulateurs.</p>
+  <div class="cols">
+    <div class="box"><strong>Acquis</strong><ul><li>Modèle relationnel et source UML.</li><li>Services principaux de compte, catalogue, stock, commande et paiement.</li><li>Recherche, commissions, suivi et impression.</li><li>Build Maven et 12 tests automatisés réussis.</li></ul></div>
+    <div class="box"><strong>Travaux prioritaires</strong><ul><li>Rendre J4 conforme en volume, durée, mix de services et statistiques.</li><li>Mesurer les campagnes réelle avant/après sur MySQL.</li><li>Ajouter tests d’intégration par règle de gestion.</li><li>Compléter les tableaux de bord et les captures UI.</li></ul></div>
+  </div>
+  <h3>Difficultés et améliorations</h3>
+  <p>La difficulté principale est l’interaction entre un paiement externe, la transaction locale et le stock : aucune transaction distribuée ne couvre les deux systèmes, d’où une compensation par remboursement et un état transitoire. La recherche à facettes génère plusieurs agrégations, ce qui justifie un protocole de performance reproductible. La création d’un jeu de données volumineux doit rester idempotente, contrôlable et isolée de toute base utile.</p>
+  <p>Les simulateurs rendent les démonstrations déterministes, mais ne permettent pas de conclure sur l’intégration réelle avec un fournisseur. Le stockage de connexion et l’absence de pool doivent aussi être traités avant un déploiement externe.</p>
+  <div class="note">Auteurs et répartition : compléter avec les noms des deux membres et les tâches réellement réalisées par chacun. Aucune contribution nominative n’est inventée dans ce document.</div>
+  <p><strong>Conclusion :</strong> le cœur fonctionnel est compilable et partiellement testé; le rapport documente précisément la portée atteinte. La validation finale de performance reste conditionnée à une campagne J4 conforme et à la collecte des résultats réels.</p>
+  <div class="footer"><span>Bilan</span><span>20</span></div>
+</section>
+
+<section class="page">
+  <div class="topline"><span>Annexe A</span><span>Guide de lancement local</span></div>
+  <h2>Annexe A — Démonstration locale</h2>
+  <h3>Prérequis</h3>
+  <ul>
+    <li>JDK 17 ou plus récent, Maven 3.9+, MySQL 8 et compte SQL local dédié.</li>
+    <li>Renseigner la configuration JDBC de développement dans le fichier de ressources utilisé par l’application; ne pas publier de secrets réels.</li>
+    <li>Créer une base jetable puis appliquer une seule fois <code>isepcash-jdbc/schema.sql</code>. Ce script supprime et recrée les tables.</li>
+  </ul>
+  <h3>Compilation et tests</h3>
+  <p class="code">mvn -f isepcash-jdbc\pom.xml clean test package</p>
+  <h3>Peuplement</h3>
+  <p>Lancer la commande depuis la racine du dépôt. Le programme demande un mot de passe commun pour les comptes de démonstration; si la console n’est pas disponible, fournir <code>PLACE_MARCHE_DEMO_PASSWORD</code>. Le nombre de clients peut être réglé avec <code>--clients N</code> (1 à 500).</p>
+  <p class="code">mvn -f isepcash-jdbc\pom.xml exec:java '-Dexec.mainClass=sn.isep.place_marche.outil.PeuplementDemo'</p>
+  <h3>Injecteur de contention stock</h3>
+  <p>Utiliser l’identifiant d’offre affiché par le peuplement. Les valeurs sont des opérations par worker; l’outil libère ses réservations après la mesure. Les mouvements restent dans l’historique.</p>
+  <p class="code">mvn -f isepcash-jdbc\pom.xml exec:java '-Dexec.mainClass=sn.isep.place_marche.outil.InjecteurCharge' '-Dexec.args=--offer-id 1 --threads 8 --operations 100 --quantity 1'</p>
+  <h3>Application graphique</h3>
+  <p class="code">mvn -f isepcash-jdbc\pom.xml exec:java</p>
+  <p>Cette séquence permet une démonstration locale du prototype; elle ne constitue pas le protocole de performance J4 ni une procédure de déploiement de production.</p>
+  <div class="footer"><span>Annexes</span><span>21</span></div>
+</section>
+
+</body>
+</html>

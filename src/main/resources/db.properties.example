@@ -1,0 +1,3 @@
+db.url=jdbc:mysql://localhost:3306/place_marche?useSSL=false&allowPublicKeyRetrieval=true
+db.user=CHANGE_ME
+db.password=CHANGE_ME
